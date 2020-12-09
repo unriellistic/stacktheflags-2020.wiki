@@ -73,7 +73,7 @@ With these it is possible to program an algorithm (such as **[Pohlig-Hellman](ht
 
 Submitting it as the password to the zip file successfully gives an image and submitting it as the flag (with the govtech-csg prefix!) works.
 
-Feel free to stop reading here since it gets more technical below...
+##### Feel free to stop reading here since it gets more technical below...
 
 ### More theory - Pohlig-Hellman algorithm
 
@@ -87,6 +87,6 @@ Note: Individually, the techniques cannot solve the challenge. The largest prime
 
 The first technique uses **[Fermat's Little Theorem](https://en.wikipedia.org/wiki/Fermat%27s_little_theorem)** and **[Lagrange's Theorem](https://en.wikipedia.org/wiki/Lagrange%27s_theorem)**. _g^p_ = g (mod _p_), so the sequence _g, g^2, g^3,... ,g^p,..._ (mod _p_) repeats with period _p-1_. To calculate _a_ where _g^a = A_ (mod _p_), we can isolate prime/prime power q where gcd(p,q)=1 to **calculate a (mod q) separately**.  _g^(p-1/q), g^(2p-1/q),... ,g^(p-1),..._ (mod _p_) now has period _q_ and _g^(a(p-1)/q) = A^((p-1)/q)_ (mod _p_) [Take both sides of the original equation to _(p-1)/q_ power]. This allows us to calculate _a(p-1)/q_ (mod _p-1_) which gives _a_ (mod _q_). By deriving _a_ (mod _q_) for each prime / prime power _q_, we can use the **[Chinese Remainder Theorem](https://en.wikipedia.org/wiki/Chinese_remainder_theorem)** (i.e. reverse Euclidean) to calculate a value of _a_. 
 
-The second technique is **[Baby-step giant-step](https://en.wikipedia.org/wiki/Baby-step_giant-step)**. _a_ can be written as im+j for fixed _m_ ~ sqrt(_p_) and variables _i,j_. Then **i,j <= sqrt(_p_)**. _g^(im+j)=A_ can be rewritten as _g^j=A*(g^(-m))^i_. By computing both equations for _i_ and _j_ individually, only 2 sqrt (_p_) values will be calculated but a match can be more easily found and therefore, _i_, _j_ and ultimately _a_, can be calculated.
+The second technique is **[baby-step giant-step](https://en.wikipedia.org/wiki/Baby-step_giant-step)**. _a_ can be written as im+j for fixed _m_ ~ sqrt(_p_) and variables _i,j_. Then **i,j <= sqrt(_p_)**. _g^(im+j)=A_ can be rewritten as _g^j=A*(g^(-m))^i_. By computing both equations for _i_ and _j_ individually, only 2 sqrt (_p_) values will be calculated but a match between the 2can be more easily found and therefore, _i_, _j_ and ultimately _a_, can be calculated.
 
-Hence, by combining these two techniques, the algorithm is sufficiently efficient such that the challenge can be solved in reasonable time. 
+By combining these two techniques, the algorithm is sufficiently efficient such that the challenge can be solved in reasonable time. 
