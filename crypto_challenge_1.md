@@ -9,10 +9,10 @@ Resources provided: crypto-challenge-1.pcapng
 ### Recon
 
 To read a .pcapng as intended open the file in **[Wireshark](https://www.wireshark.org/#download)**. It reveals several transmissions with data, but the interesting ones are
-- p = [insert number here]
+- p = [insert number here] 
 - g = [insert number here]
 - g^a = [insert number here]
-- g^b = [insert number here]
+- g^b = [insert number here] [all 4 numbers are approximately 39 digits long]
 - A text transmission from Bob mentioning a zip file with his idea, Alice's design should run with maximum period, and the password being their Diffie-Hellman secret key.
 - 2 transmissions around 15kB/9kB which contains the string "CryptoDesign.png"
 
