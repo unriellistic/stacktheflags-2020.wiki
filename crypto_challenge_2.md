@@ -28,3 +28,65 @@ This movement of data by multiplying with pi (a bit? a prime?) and "adding" is r
 But Bob added those extra marks of p_i and X^i and they must mean something? Additionally, LFSR isn't an original idea anyways, so he must be better than that... **_right?_**
 
 ### Attempt 2 - Misinterpreting Bob's idea
+
+The sequence of p_i could be the sequence of primes and X^i could be taken modulo 256 instead of modulo 2. Then the keystream would give a byte each cycle, but that is not unheard of either. That sounds more interesting and more original! Hence, I proposed that Alice implemented the following design:
+
+She picks a secret X and initially starts with X, X^2,..., X^n in the bytes. Every cycle, a new byte is generated and put as S(n-1) while S(0) is removed and put in the keystream.
+
+This doesn't work, and on hindsight it is stupidly insecure, probably worse than LFSR. I did not believe that his idea was = LFSR, and had no idea what it actually was, so I opened Hint 2, fearing that Hint 1 would be to extract the zip file, and I read the hint.
+
+``Primitive polynomials``
+
+Well his idea = LFSR huh. What an unoriginal idea.
+
+### Attempt 3 - Reinterpreting Bob's ideas
+
+I now know Bob was essentially asking for a LFSR because the concept of primitive polynomials is usually applied to it, and very difficult if not, non-existent, for my initial interpretation. 
+
+Primitive polynomials are essentially choices of p_i (each p_i is 0 or 1) such that, as Bob asks for in the pcapng of the previous challenge, runs through all possible states without repeating (except all 0s). 
+
+There are not many of them and could be generated for increasing n (n as in the image). An online search also leads to **[databases](https://users.ece.cmu.edu/~koopman/lfsr/index.html)** which could be used instead. The number of polynomials/choices of p_i is much lower than without this condition. 
+
+Then, by guessing that the "govtech-csg" prefix should appear in the plaintext, we can brute-force the cipher by checking each primitive polynomial and whether any combination of string of bits in the ciphertext and key could get "govtech-csg". 
+
+Psuedo-code:
+```
+check(key, p):
+    for i in range(88-n):
+        if key[i]!=sum(key[:i]*p)%2:
+             return False
+    return True
+
+n=1
+while True:
+    n++
+    for P in primitive_polynomial_deg_n:
+        for i in range(4000):
+            key = xor(ciphertext[i:i+88],"govtech-csg")
+            if check(key, p)==True:
+                print(key)
+```
+Then the key and polynomial can be used to decrypt the message to get the flag.
+
+This method should work. I say should since I didn't do it this way... 
+
+### Attempt 4 - Berlekamp Massey Algorithm
+
+While searching for the databases of primitive polynomials and reading up, I also came across the **[Berlekamp-Massey algorithm](https://en.wikipedia.org/wiki/Berlekamp%E2%80%93Massey_algorithm)**. It is an algorithm which, given the key, will calculate the shortest polynomial i.e. smallest n such that there is a choice of p_i that will work. There are **[implementations](http://bma.bozhu.me/)** available online.
+
+It is also clear this polynomial should be correct. This is because the challenge cannot have n to be ridiculously large. If Alice had chose n>500 then the keystream would be a completely random secret key that we could not possibly analyse and decrypt. Hence, it is likely the smallest n/shortest polynomial is correct. 
+
+By guessing that "govtech-csg" is in Bob's message, I changed where it appeared in the text and checked which key required the smallest polynomial. 
+
+Pseudo-code:
+```
+BM(x) = algorithm that returns the polynomial/choice of p with smallest degree that works.
+for i in range(0,4000-88): #it is also possible to range over bytes, but just in case...
+    key = XOR(ciphertext[i:i+88], "govtech-csg")
+    if len(BM(x))<current_n:    
+        p = BM(x)
+        current_n = len(BM(x))
+print(p, key)
+``` 
+
+Then similar to above, with p and key, Alice's design can be reconstructed and the plaintext attained (noting that "encrypting" the ciphertext leads to the plaintext). This gives the flag.
