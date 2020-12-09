@@ -38,7 +38,7 @@ We want to calculate this secret key. The fact that the flag is a numeric string
 
 To calculate the secret key, we could either calculate _a_ or _b_ based on _A_ or _B_ respectively. The naïve attempt would be to brute force _a_ by repeatedly multiplying _g_ and calculating (mod _p_) to check if it equals _A_ or _B_. If we found _a_ then taking _B^a_ (mod _p_) would give the secret key. 
 
-Note: Exponentiation can be done quickly via **fast exponentiation**, so it is not a problem.
+Note: Exponentiation can be done quickly via **[fast exponentiation](https://www.khanacademy.org/computing/computer-science/cryptography/modarithmetic/a/fast-modular-exponentiation)**, so it is not a problem.
 
 E.g.
 ```
